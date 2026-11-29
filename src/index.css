@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'ThmanyahDisplay';
+  src: url('/fonts/thmanyahserifdisplay-Black.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ThmanyahDisplay';
+  src: url('/fonts/thmanyahserifdisplay-Bold.otf') format('opentype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ThmanyahDisplay';
+  src: url('/fonts/thmanyahserifdisplay-Regular.otf') format('opentype');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-logo: 'Open Sans', sans-serif;
+  --font-arabic: 'ThmanyahDisplay', 'IBM Plex Sans Arabic', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-arabic);
+  margin: 0;
+  background-color: #3b060a;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-body);
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.pills-transition {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.video-parallax-stage {
+  transform: scale(1.035) translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink {
+    animation: none;
+  }
+
+  .pills-transition {
+    transition: none;
+  }
+
+  .video-parallax-stage {
+    transform: none;
+    will-change: auto;
+  }
+}
